@@ -84,3 +84,7 @@ This page is to simply list which argument Types have been implemented on which 
 - `net.minecraft.world.entity.Entity[]`
 - `com.mojang.authlib.GameProfile[]`
 - `net.minecraft.commands.functions.CommandFunction<CommandSourceStack>[]`
+
+# Velocity (extends Base)
+- `com.velocitypowered.api.proxy.Player`
+- `com.velocitypowered.api.proxy.server.RegisteredServer`
