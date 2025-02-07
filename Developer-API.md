@@ -26,6 +26,32 @@ public class MyPlugin extends JavaPlugin {
 }
 ```
 
+**Velocity**
+```java
+// MyPlugin.java
+@Plugin(/* .. */)
+public class MyPlugin {
+    private final ProxyServer proxy;
+
+    @Inject
+    public MyPlugin(ProxyServer proxy) {
+        this.proxy = proxy;
+    }
+
+    @Subscribe
+    public void onProxyInitialization(ProxyInitializeEvent event) {
+        CommandManager commandManager = proxy.getCommandManager();
+
+        CommandMeta commandMeta = commandManager.metaBuilder("mycommand") // String here is just another alias, for no alias, just set it the same as what your command currently is, also technically possible to register without metadata, but it's good practise to register with metadata
+            .aliases("mc", "myc")
+            .plugin(this)
+            .build();
+
+        VelocityCommandUtils.register(new CommandAndData(commandMeta, new MyVelocityCommand()));
+    }
+}
+```
+
 The rest of this page assumes you are using FabricMC, but can be easily adapted to the platform you need due to the similarities.
 
 To start a command, create a class and annotate it with `Command` like so
@@ -139,6 +165,11 @@ CommandRegistrationCallback.EVENT.register((commandDispatcher, commandBuildConte
 > To do this in PaperMC you must do the following:
 > ```java
 > PaperCommandUtils.register(this, PaperCommandSender.class, PaperCommandSender::new, new MyPaperCommand()); // `this` refers to your `JavaPlugin` instance
+> ```
+>
+> To do this in Velocity you must do the following:
+> ```java
+> VelocityCommandUtils.register(VelocityCommandSender.class, VelocityCommandSender::new, new CommandAndData(commandMeta, new MyVelocityCommand())); // `this` refers to your `JavaPlugin` instance
 > ```
 
 To break it down, the method requires the following:
