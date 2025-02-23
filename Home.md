@@ -20,3 +20,4 @@ Table of contents:
   - [Base](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#base)
   - [PaperMC](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#papermc-extends-base)
   - [FabricMC](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#fabricmc-extends-base-in-mojmaps)
+  - [Velocity](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#velocity-extends-base)
