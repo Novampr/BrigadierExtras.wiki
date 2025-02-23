@@ -40,6 +40,35 @@ This page is to simply list which argument Types have been implemented on which 
 - `org.bukkit.entity.Player[]`
 - `org.bukkit.entity.Entity`
 - `org.bukkit.entity.Entity[]`
+- `org.bukkit.GameEvent`
+- `org.bukkit.generator.structure.StructureType`
+- `org.bukkit.potion.PotionEffectType`
+- `org.bukkit.block.BlockType`
+- `org.bukkit.inventory.ItemType`
+- `org.bukkit.entity.Cat.Type`
+- `org.bukkit.entity.Frog.Variant`
+- `org.bukkit.entity.Villager.Profession`
+- `org.bukkit.entity.Villager.Type`
+- `org.bukkit.map.MapCursor.Type`
+- `org.bukkit.inventory.MenuType`
+- `org.bukkit.attribute.Attribute`
+- `org.bukkit.Fluid`
+- `org.bukkit.Sound`
+- `io.papermc.paper.datacomponent.DataComponentType`
+- `org.bukkit.block.Biome`
+- `org.bukkit.generator.structure.Structure`
+- `org.bukkit.inventory.meta.trim.TrimMaterial`
+- `org.bukkit.inventory.meta.trim.TrimPattern`
+- `org.bukkit.damage.DamageType`
+- `org.bukkit.entity.Wolf.Variant`
+- `org.bukkit.enchantments.Enchantment`
+- `org.bukkit.JukeboxSong`
+- `org.bukkit.block.banner.PatternType`
+- `org.bukkit.Art`
+- `org.bukkit.MusicInstrument`
+- `org.bukkit.entity.EntityType`
+- `org.bukkit.Particle`
+- `org.bukkit.potion.PotionType`
 
 # FabricMC (extends Base) [In Mojmaps]
 - `net.minecraft.commands.arguments.AngleArgument.SingleAngle`
