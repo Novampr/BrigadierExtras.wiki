@@ -2,22 +2,8 @@ Welcome to the BrigadierExtras wiki!
 
 Here you can find how to use BrigadierExtras and other useful information when using BrigadierExtras.
 
-Table of contents:
-- [Developer API](https://github.com/Novampr/BrigadierExtras/wiki/Developer-API)
-  - [Annotated Commands](https://github.com/Novampr/BrigadierExtras/wiki/Developer-API#annotated-commands)
-    - [Arguments](https://github.com/Novampr/BrigadierExtras/wiki/Developer-API#arguments)
-    - [Custom Sender](https://github.com/Novampr/BrigadierExtras/wiki/Developer-API#custom-senders)
-  - [Simple Commands](https://github.com/Novampr/BrigadierExtras/wiki/Developer-API#simple-commands)
-- [Advanced Developer API](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API)
-  - [Arguments](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API#arguments)
-    - [Wrappers](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API#wrappers)
-  - [Resolvers](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API#resolvers)
-  - [Modifiers](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API#modifiers)
-    - [Root Modifiers](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API#root-modifiers)
-    - [Branch Modifiers](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API#branch-modifiers)
-    - [Annotation Modifiers](https://github.com/Novampr/BrigadierExtras/wiki/Advanced-developer-API#annotation-modifiers)
-- [Argument Types](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types)
-  - [Base](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#base)
-  - [PaperMC](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#papermc-extends-base)
-  - [FabricMC](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#fabricmc-extends-base-in-mojmaps)
-  - [Velocity](https://github.com/Novampr/BrigadierExtras/wiki/Argument-Types#velocity-extends-base)
+This page explains the story behind BrigadierExtras and how it might be useful for you!
+
+# Why was it made?
+
+I wanted to create a library which would easily interact with the root system of command processing, but for multiple platforms. This was gonna be difficult to do as if I wanted a true multi-platform library, I'd need to implement a lot. So instead, I created a system to be easily implemented on each platform. The benefit to this is that due to the wrapper approach, you can have in-between sender which can be implemented on each platform. This was easier for me as I wouldn't have to add this myself, but support it. Trying to make a command sender with everything for each platform would be a nightmare. So the developer can choose what to need and add.
