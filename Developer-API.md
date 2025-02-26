@@ -75,7 +75,7 @@ public class MyFabricCommand {
 }
 ```
 
-As you can see, we must return a `Status` (or optionally, an int), we must annotate a path with `Path` and the first parameter must be `CommandSourceStack` (or your custom sender)
+As you can see, we must return a `Status` (or optionally, an int or void), we must annotate a path with `Path` and the first parameter must be `CommandSourceStack` (or your custom sender)
 
 ## Arguments
 
