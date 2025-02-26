@@ -40,14 +40,7 @@ public class MyPlugin {
 
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
-        CommandManager commandManager = proxy.getCommandManager();
-
-        CommandMeta commandMeta = commandManager.metaBuilder("mycommand") // String here is just another alias, for no alias, just set it the same as what your command currently is, also technically possible to register without metadata, but it's good practise to register with metadata
-            .aliases("mc", "myc")
-            .plugin(this)
-            .build();
-
-        VelocityCommandUtils.register(new CommandAndData(commandMeta, new MyVelocityCommand()));
+        VelocityCommandUtils.register(this, new MyVelocityCommand());
     }
 }
 ```
@@ -151,7 +144,23 @@ Now, running this command in game should give you a working result.
 >
 > Output: 3
 
-## Custom Senders
+## Custom Senders (0.3.x >=)
+
+Registering a custom sender is a fairly easy job to do.
+
+You want to implement the `SenderConversion` interface, this requires you define the dispatcher class, the custom sender class and converting from the dispatcher class to the custom sender class.
+
+The dispatcher class is referred to as the source class while the custom sender class is referred to the result class.
+
+You register the `SenderConversion` using the following method:
+
+```java
+CommandBuilder.registerSenderConversion(new MySenderConversion());
+```
+
+Once you've done this, you can then register your commands using your custom senders instead.
+
+## Custom Senders (0.1.x - 0.2.x)
 
 To register a custom sender in Fabric you need to change how you register the command a little bit:
 
