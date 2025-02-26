@@ -145,13 +145,9 @@ CommandBuilder.registerAnnotationModifier(
                 OP.class,
                 (argumentBuilder, op) -> {
                     int opValue;
-                    try {
-                        if (minecraftServer instanceof DedicatedServer dedicatedServer) {
-                            opValue = dedicatedServer.getProperties().opPermissionLevel;
-                        } else {
-                            opValue = 4;
-                        }
-                    } catch (Exception e) { // Honestly not sure what happens on the Integrated Server if I referance Dedi, lets not find out
+                    if (minecraftServer != null && minecraftServer.isDedicatedServer()) {
+                        opValue = ((DedicatedServer) minecraftServer).getProperties().opPermissionLevel;
+                    } else {
                         opValue = 4;
                     }
                     int finalOpValue = opValue;
