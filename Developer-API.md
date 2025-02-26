@@ -31,13 +31,6 @@ public class MyPlugin extends JavaPlugin {
 // MyPlugin.java
 @Plugin(/* .. */)
 public class MyPlugin {
-    private final ProxyServer proxy;
-
-    @Inject
-    public MyPlugin(ProxyServer proxy) {
-        this.proxy = proxy;
-    }
-
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
         VelocityCommandUtils.register(this, new MyVelocityCommand());
