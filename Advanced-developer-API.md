@@ -143,18 +143,20 @@ CommandBuilder.registerAnnotationModifier(
         new AnnotationModifier<>(
                 0,
                 OP.class,
-                (argumentBuilder, op) -> {
-                    int opValue;
-                    if (minecraftServer != null && minecraftServer.isDedicatedServer()) {
-                        opValue = ((DedicatedServer) minecraftServer).getProperties().opPermissionLevel;
-                    } else {
-                        opValue = 4;
-                    }
-                    int finalOpValue = opValue;
-                    return argumentBuilder.requires(
-                            sender -> ((CommandSourceStack) sender).hasPermission(op.value() < 0 ? finalOpValue : op.value())
-                    );
-                }
+                (argumentBuilder, op) ->
+                        argumentBuilder.requires(
+                                sender -> {
+                                    int opValue;
+
+                                    if (minecraftServer != null && minecraftServer.isDedicatedServer()) {
+                                        opValue = ((DedicatedServer) minecraftServer).getProperties().opPermissionLevel;
+                                    } else {
+                                        opValue = 4;
+                                    }
+
+                                    return ((CommandSourceStack) sender).hasPermission(op.value() < 0 ? opValue : op.value());
+                                }
+                        )
         )
 );
 ```
